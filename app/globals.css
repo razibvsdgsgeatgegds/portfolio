@@ -2,28 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 @layer base {
   :root {
-    --background: 200 40% 8%;
-    --foreground: 200 10% 95%;
-    --card: 200 35% 12%;
-    --card-foreground: 200 10% 95%;
-    --popover: 200 35% 12%;
-    --popover-foreground: 200 10% 95%;
-    --primary: 190 100% 45%;
-    --primary-foreground: 200 40% 8%;
-    --secondary: 200 35% 20%;
-    --secondary-foreground: 200 10% 95%;
-    --muted: 200 20% 25%;
-    --muted-foreground: 200 5% 65%;
-    --accent: 35 100% 50%;
-    --accent-foreground: 200 40% 8%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 200 30% 20%;
-    --input: 200 30% 18%;
-    --ring: 190 100% 45%;
-    --radius: 0.75rem;
+    --background-pure: #000000;
+    --on-surface: #e5e2e3;
+    --on-primary-fixed-variant: #5516be;
+    --inverse-primary: #6d3bd7;
+    --outline: #958ea0;
+    --surface-variant: #353436;
+    --primary-container: #a078ff;
+    --surface-container-highest: #353436;
+    --primary-fixed-dim: #d0bcff;
+    --background: #131314;
+    --inverse-on-surface: #313031;
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --surface-tint: #d0bcff;
+    --error: #ffb4ab;
+    --on-error: #690005;
+    --surface: #131314;
+    --on-error-container: #ffdad6;
+    --surface-container-lowest: #0e0e0f;
+    --secondary: #b7c8e1;
+    --inverse-surface: #e5e2e3;
+    --secondary-container: #3a4a5f;
+    --on-primary-fixed: #23005c;
+    --surface-container-low: #1c1b1c;
+    --primary-fixed: #e9ddff;
+    --surface-dim: #131314;
+    --secondary-fixed: #d3e4fe;
+    --tertiary: #ffb869;
+    --surface-container-high: #2a2a2b;
+    --on-primary-container: #340080;
+    --on-background: #e5e2e3;
+    --on-primary: #3c0091;
+    --primary: #d0bcff;
+    --accent-glow: rgba(139, 92, 246, 0.4);
+    --on-surface-variant: #cbc3d7;
+    --outline-variant: #494454;
+    --surface-glass: rgba(255, 255, 255, 0.03);
+    --surface-bright: #3a393a;
+    --on-secondary: #213145;
+    --on-secondary-container: #a9bad3;
+    --on-tertiary: #482900;
+    --surface-container: #201f20;
   }
 }
 
@@ -32,40 +61,38 @@ html {
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-black text-[#e5e2e3] font-[Inter] selection:bg-[#a078ff] selection:text-[#340080] overflow-x-hidden;
   }
 }
 
-/* Circuit board pattern background */
 @layer components {
-  .circuit-bg {
-    background-image: 
-      radial-gradient(circle at 1px 1px, rgba(190, 240, 255, 0.1) 1px, transparent 1px);
-    background-size: 30px 30px;
-    background-position: 0 0;
+  .glass-card {
+    @apply bg-[rgba(255,255,255,0.03)] backdrop-blur-xl border border-[rgba(255,255,255,0.1)];
   }
 
-  .circuit-pattern {
-    position: relative;
-    overflow: hidden;
+  .text-glow {
+    text-shadow: 0 0 20px rgba(208, 188, 255, 0.5);
   }
 
-  .circuit-pattern::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: 
-      linear-gradient(45deg, transparent 30%, rgba(190, 240, 255, 0.03) 50%, transparent 70%),
-      linear-gradient(-45deg, transparent 30%, rgba(190, 240, 255, 0.03) 50%, transparent 70%);
-    background-size: 100px 100px;
-    pointer-events: none;
-    z-index: 0;
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  .custom-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: rgba(208, 188, 255, 0.3);
+    border-radius: 4px;
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(208, 188, 255, 0.5);
   }
 }

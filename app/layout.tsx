@@ -1,18 +1,20 @@
 import type React from "react"
 import "@/app/globals.css"
-import { Inter } from "next/font/google"
+import { Sora, Inter, JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { Analytics } from "@vercel/analytics/react"
 import { Suspense } from "react"
 
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora" })
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" })
 
 export const metadata = {
-  title: "Muhammad Razi | Full-Stack Developer",
+  title: "Muhammad Razi | ARCHITECT.IO",
   description:
-    "Portfolio of Muhammad Razi, a 15-year-old full-stack developer specializing in WordPress, Next.js, React, and more.",
-  keywords: ["Muhammad Razi", "Web Developer", "Full-Stack Developer", "WordPress", "Next.js", "React", "Portfolio"],
+    "Architecting Scalable Digital Ecosystems. Senior Full-Stack Developer specializing in high-performance cloud architectures and fluid user experiences.",
+  keywords: ["Muhammad Razi", "Full-Stack Developer", "Cloud Architecture", "AWS", "Next.js", "React", "Portfolio"],
   authors: [{ name: "Muhammad Razi" }],
   creator: "Muhammad Razi",
     generator: 'v0.app'
@@ -24,9 +26,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="scroll-smooth">
-      <head></head>
-      <body className={`${inter.className} bg-background text-foreground`}>
+    <html lang="en" suppressHydrationWarning className="dark scroll-smooth">
+      <body className={`${sora.variable} ${inter.variable} ${jetbrainsMono.variable} bg-black text-[#e5e2e3] custom-scroll overflow-x-hidden`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <Suspense fallback={<div />}>
             {children}
