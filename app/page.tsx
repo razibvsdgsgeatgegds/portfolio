@@ -6,10 +6,12 @@ import Projects from "@/components/projects"
 import Journey from "@/components/journey"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
+import { ScrollEffects } from "@/components/scroll-effects"
 
 export default function Home() {
   return (
     <main className="bg-black text-[#e5e2e3] min-h-screen">
+      <ScrollEffects />
       <Navbar />
       <Hero />
       <Marquee />
