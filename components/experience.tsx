@@ -75,8 +75,8 @@ export default function Experience() {
 
             {/* Content */}
             <motion.div
-              className="ml-12 bg-slate-800/30 border border-slate-700/50 rounded-xl p-8 hover:border-blue-600/50 hover:bg-slate-800/50 transition-all"
-              whileHover={{ y: -4, borderColor: "rgba(37, 99, 235, 0.5)" }}
+              className="ml-12 bg-slate-800/30 border border-slate-700/50 rounded-xl p-8 hover:border-blue-600/50 hover:bg-slate-800/50 transition-all shadow-lg hover:shadow-blue-600/20"
+              whileHover={{ y: -4, borderColor: "rgba(37, 99, 235, 0.5)", boxShadow: "0 20px 25px -5px rgba(37, 99, 235, 0.2)" }}
               whileTap={{ scale: 0.98 }}
             >
               <div className="flex items-start justify-between mb-2">

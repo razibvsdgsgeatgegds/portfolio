@@ -54,17 +54,17 @@ export default function Hero() {
   return (
     <motion.section
       id="home"
-      className="space-y-8 pt-12 lg:pt-0"
+      className="space-y-8 pt-12 lg:pt-0 min-h-screen flex flex-col justify-center"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
       {/* Main Heading */}
       <motion.div className="space-y-4" variants={itemVariants}>
-        <motion.h1 className="text-5xl lg:text-6xl font-bold text-white leading-tight">
+        <motion.h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
           Hi, I&apos;m{" "}
           <motion.span
-            className="text-blue-400"
+            className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-blue-500 to-cyan-400"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -87,7 +87,7 @@ export default function Hero() {
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <Link
             href="#projects"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all shadow-lg shadow-blue-600/50 hover:shadow-xl hover:shadow-blue-600/50"
           >
             View My Work
             <motion.span initial={{ x: 0 }} whileHover={{ x: 4 }} transition={{ duration: 0.2 }}>
@@ -98,7 +98,7 @@ export default function Hero() {
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <Link
             href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-slate-700/50 hover:bg-slate-600/70 text-white font-semibold rounded-lg transition-all border border-slate-600/50"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-slate-700/50 hover:bg-slate-600/70 text-white font-semibold rounded-lg transition-all border border-slate-600/50 hover:border-blue-600/50"
           >
             Get in Touch
           </Link>
@@ -115,8 +115,8 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.name}
-              className="p-3 rounded-lg bg-slate-800/30 border border-slate-700/50 text-slate-300 hover:text-blue-400 hover:border-blue-600/50 transition-all"
-              whileHover={{ scale: 1.1, y: -4 }}
+              className="p-3 rounded-lg bg-slate-800/30 border border-slate-700/50 text-slate-300 hover:text-blue-400 hover:border-blue-600/50 transition-all hover:bg-slate-700/50"
+              whileHover={{ scale: 1.15, y: -4 }}
               whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -130,13 +130,18 @@ export default function Hero() {
 
       {/* Scroll Indicator */}
       <motion.div
-        className="flex items-center gap-2 text-slate-400 text-sm pt-8"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
+        className="flex items-center gap-2 text-slate-400 text-sm pt-12"
+        animate={{ y: [0, 10, 0] }}
+        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
       >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
+        <motion.div
+          animate={{ opacity: [0.4, 1, 0.4] }}
+          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </motion.div>
         <span>Scroll to explore</span>
       </motion.div>
     </motion.section>

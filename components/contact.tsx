@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { storage } from "@/lib/storage"
-import { Mail, Send } from "lucide-react"
+import { Mail, Send, Check } from "lucide-react"
+import { motion } from "framer-motion"
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -40,15 +41,41 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 space-y-12">
-      <div className="space-y-4">
+    <motion.section
+      id="contact"
+      className="py-24 space-y-12"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
+      <motion.div
+        className="space-y-4"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+      >
         <h2 className="text-4xl lg:text-5xl font-bold text-white">Get In Touch</h2>
         <p className="text-lg text-slate-400">Have a question or want to work together? Let&apos;s connect!</p>
-      </div>
+      </motion.div>
 
-      <div className="grid lg:grid-cols-2 gap-12">
+      <motion.div
+        className="grid lg:grid-cols-2 gap-12"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        viewport={{ once: true }}
+      >
         {/* Contact Form */}
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <motion.form
+          onSubmit={handleSubmit}
+          className="space-y-6"
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          viewport={{ once: true }}
+        >
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <label className="block text-sm font-semibold text-slate-300">Name</label>
@@ -121,10 +148,16 @@ export default function Contact() {
               </>
             )}
           </button>
-        </form>
+        </motion.form>
 
         {/* Contact Info */}
-        <div className="space-y-8">
+        <motion.div
+          className="space-y-8"
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          viewport={{ once: true }}
+        >
           <div className="bg-slate-800/30 border border-slate-700/50 rounded-xl p-8">
             <h3 className="text-xl font-bold text-white mb-6">Contact Information</h3>
 
@@ -167,8 +200,8 @@ export default function Contact() {
               I typically respond to inquiries within 24 hours. Looking forward to hearing from you!
             </p>
           </div>
-        </div>
-      </div>
-    </section>
+        </motion.div>
+      </motion.div>
+    </motion.section>
   )
 }
