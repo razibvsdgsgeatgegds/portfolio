@@ -72,27 +72,33 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="py-20 relative overflow-hidden">
+    <section id="contact" className="py-24 relative overflow-hidden circuit-pattern">
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-primary/8 blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/2 w-96 h-96 rounded-full bg-accent/5 blur-3xl"></div>
 
       <div className="container mx-auto px-4 relative z-10">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-3xl font-bold mb-2">Get In Touch</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind or want to collaborate? Feel free to reach out to me.
+          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-400">
+              Let&apos;s Work Together
+            </span>
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Have a project in mind or just want to chat? I&apos;d love to hear from you. Reach out and let&apos;s create
+            something amazing.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        {/* Contact Info Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {contactInfo.map((info, index) => (
             <motion.div
               key={index}
@@ -101,102 +107,105 @@ export default function Contact() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="h-full hover:shadow-lg transition-shadow border-t-4 border-t-primary">
-                <CardContent className="p-6 flex flex-col items-center text-center">
-                  <div className="mb-4 bg-primary/10 p-4 rounded-full">{info.icon}</div>
-                  <h3 className="text-xl font-bold mb-2">{info.title}</h3>
-                  <a
-                    href={info.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {info.value}
-                  </a>
-                </CardContent>
-              </Card>
+              <a
+                href={info.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-full p-6 bg-secondary/40 border border-primary/20 rounded-xl hover:border-primary/50 hover:bg-secondary/60 transition-all duration-300 group flex flex-col items-center text-center"
+              >
+                <div className="mb-4 p-3 bg-primary/15 rounded-lg group-hover:bg-primary/25 transition-colors">
+                  {info.icon}
+                </div>
+                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">{info.title}</h3>
+                <p className="text-muted-foreground group-hover:text-primary transition-colors">{info.value}</p>
+              </a>
             </motion.div>
           ))}
         </div>
 
-        <div className="max-w-3xl mx-auto">
-          <Card className="border border-primary/20 shadow-lg">
-            <CardContent className="p-8">
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label htmlFor="name" className="text-sm font-medium">
-                      Your Name
-                    </label>
-                    <Input
-                      id="name"
-                      name="name"
-                      placeholder="John Doe"
-                      required
-                      className="border-primary/20 focus:border-primary"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium">
-                      Your Email
-                    </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="john@example.com"
-                      required
-                      className="border-primary/20 focus:border-primary"
-                    />
-                  </div>
-                </div>
+        {/* Contact Form */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto"
+        >
+          <div className="p-8 md:p-10 bg-secondary/40 border border-primary/20 rounded-2xl hover:border-primary/50 transition-colors">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="subject" className="text-sm font-medium">
-                    Subject
+                  <label htmlFor="name" className="text-sm font-semibold text-foreground">
+                    Your Name
                   </label>
                   <Input
-                    id="subject"
-                    name="subject"
-                    placeholder="Project Inquiry"
+                    id="name"
+                    name="name"
+                    placeholder="John Doe"
                     required
-                    className="border-primary/20 focus:border-primary"
+                    className="bg-background/40 border-primary/20 focus:border-primary text-foreground placeholder:text-muted-foreground/50"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="message" className="text-sm font-medium">
-                    Message
+                  <label htmlFor="email" className="text-sm font-semibold text-foreground">
+                    Your Email
                   </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Your message here..."
-                    rows={6}
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="john@example.com"
                     required
-                    className="border-primary/20 focus:border-primary"
+                    className="bg-background/40 border-primary/20 focus:border-primary text-foreground placeholder:text-muted-foreground/50"
                   />
                 </div>
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full md:w-auto gap-2 bg-primary hover:bg-primary/90"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full mr-2"></div>
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send size={16} />
-                      Send Message
-                    </>
-                  )}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-        </div>
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="subject" className="text-sm font-semibold text-foreground">
+                  Subject
+                </label>
+                <Input
+                  id="subject"
+                  name="subject"
+                  placeholder="Project Inquiry"
+                  required
+                  className="bg-background/40 border-primary/20 focus:border-primary text-foreground placeholder:text-muted-foreground/50"
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="message" className="text-sm font-semibold text-foreground">
+                  Message
+                </label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  placeholder="Tell me about your project..."
+                  rows={6}
+                  required
+                  className="bg-background/40 border-primary/20 focus:border-primary text-foreground placeholder:text-muted-foreground/50 resize-none"
+                />
+              </div>
+              <Button
+                type="submit"
+                size="lg"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold gap-2"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? (
+                  <>
+                    <div className="animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full"></div>
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send size={18} />
+                    Send Message
+                  </>
+                )}
+              </Button>
+            </form>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

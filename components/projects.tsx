@@ -56,37 +56,41 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="py-20 bg-muted/30 relative overflow-hidden">
+    <section id="projects" className="py-24 relative overflow-hidden circuit-pattern">
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
+      <div className="absolute top-20 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-primary/8 blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/2 w-96 h-96 rounded-full bg-accent/5 blur-3xl"></div>
 
       <div className="container mx-auto px-4 relative z-10">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-3xl font-bold mb-2">My Projects</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Here are some of the projects I've worked on. Each project represents a unique challenge and solution.
+          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-400">
+              Featured Projects
+            </span>
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Projects that showcase my expertise in solving real-world problems with modern technology.
           </p>
-          {error && <p className="text-sm text-amber-500 mt-2">{error}</p>}
+          {error && <p className="text-sm text-accent mt-4">{error}</p>}
         </motion.div>
 
         {/* Project Filters */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        <div className="flex flex-wrap justify-center gap-3 mb-16">
           {categories.map((category) => (
             <Button
               key={category}
               variant={activeFilter === category ? "default" : "outline"}
               className={
                 activeFilter === category
-                  ? "bg-primary hover:bg-primary/90"
-                  : "border-primary/20 text-primary hover:bg-primary/10"
+                  ? "bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+                  : "border border-primary/30 text-muted-foreground hover:border-primary hover:text-primary hover:bg-primary/5"
               }
               onClick={() => setActiveFilter(category)}
             >
@@ -103,75 +107,87 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="h-full"
+              className="h-full group"
             >
-              <Card className="h-full overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2 border-t-4 border-t-primary">
-                <div className="relative h-48 w-full overflow-hidden">
+              <div className="h-full bg-secondary/40 border border-primary/20 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:bg-secondary/60 flex flex-col">
+                {/* Image Container */}
+                <div className="relative h-48 w-full overflow-hidden bg-muted">
                   <Image
                     src={project.image || "/placeholder.svg"}
                     alt={project.title}
                     fill
-                    className="object-cover transition-transform hover:scale-105 duration-500"
+                    className="object-cover group-hover:scale-110 transition-transform duration-500"
                   />
-                  <div className="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute top-3 right-3 bg-primary/90 text-white text-xs font-semibold px-3 py-1 rounded-lg">
                     {project.category}
                   </div>
                 </div>
-                <CardHeader>
-                  <CardTitle>{project.title}</CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
+
+                {/* Content */}
+                <div className="p-6 flex flex-col flex-grow">
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
+                  <p className="text-muted-foreground text-sm mb-4 flex-grow">{project.description}</p>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2 mb-6">
                     {project.tags.map((tag, tagIndex) => (
-                      <Badge
+                      <span
                         key={tagIndex}
-                        variant="secondary"
-                        className="bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors"
+                        className="text-xs px-2 py-1 bg-primary/10 text-primary/90 rounded font-medium"
                       >
                         {tag}
-                      </Badge>
+                      </span>
                     ))}
                   </div>
-                </CardContent>
-                <CardFooter className="flex justify-between">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-primary/20 text-primary hover:bg-primary/10"
-                    asChild
-                  >
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
+
+                  {/* CTA Buttons */}
+                  <div className="flex gap-3">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 border border-primary/30 text-primary hover:bg-primary/10 hover:border-primary"
+                      asChild
                     >
-                      <Github size={16} />
-                      Code
-                    </a>
-                  </Button>
-                  <Button size="sm" className="bg-primary hover:bg-primary/90" asChild>
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2"
+                      >
+                        <Github size={16} />
+                        Code
+                      </a>
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+                      asChild
                     >
-                      <ExternalLink size={16} />
-                      Live Demo
-                    </a>
-                  </Button>
-                </CardFooter>
-              </Card>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2"
+                      >
+                        <ExternalLink size={16} />
+                        Live
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
 
         {filteredProjects.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground mb-4">No projects found in this category.</p>
-            <Button onClick={() => setActiveFilter("All")} className="bg-primary">
+          <div className="text-center py-16">
+            <p className="text-muted-foreground text-lg mb-6">No projects found in this category.</p>
+            <Button
+              onClick={() => setActiveFilter("All")}
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+            >
               Show All Projects
             </Button>
           </div>

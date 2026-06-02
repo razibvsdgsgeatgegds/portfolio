@@ -51,25 +51,29 @@ export default function Skills() {
   }
 
   return (
-    <section id="skills" className="py-20 relative overflow-hidden">
+    <section id="skills" className="py-24 relative overflow-hidden circuit-pattern">
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-primary/8 blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/2 w-96 h-96 rounded-full bg-accent/5 blur-3xl"></div>
 
       <div className="container mx-auto px-4 relative z-10">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-3xl font-bold mb-2">My Skills</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Here are some of the technologies and tools I work with.
+          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-400">
+              Technical Skills
+            </span>
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Technologies and tools I work with to create exceptional digital experiences.
           </p>
-          {error && <p className="text-sm text-amber-500 mt-2">{error}</p>}
+          {error && <p className="text-sm text-accent mt-4">{error}</p>}
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -81,24 +85,24 @@ export default function Skills() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-2 border-t-4 border-t-primary">
-                <CardContent className="p-6">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="mb-4 bg-primary/10 p-4 rounded-full">{iconMap[skill.icon]}</div>
-                    <h3 className="text-xl font-bold mb-4">{skill.category}</h3>
-                    <div className="flex flex-wrap justify-center gap-2">
-                      {skill.technologies.map((tech, techIndex) => (
-                        <span
-                          key={techIndex}
-                          className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm hover:bg-primary hover:text-white transition-colors duration-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+              <div className="h-full p-6 bg-secondary/40 border border-primary/20 rounded-xl hover:border-primary/50 transition-all duration-300 hover:bg-secondary/60 group">
+                <div className="flex flex-col h-full">
+                  <div className="mb-6 inline-flex w-fit p-3 bg-primary/15 rounded-lg group-hover:bg-primary/25 transition-colors">
+                    {iconMap[skill.icon]}
                   </div>
-                </CardContent>
-              </Card>
+                  <h3 className="text-xl font-bold mb-4 group-hover:text-primary transition-colors">{skill.category}</h3>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {skill.technologies.map((tech, techIndex) => (
+                      <span
+                        key={techIndex}
+                        className="px-3 py-1 bg-primary/10 text-primary/90 text-xs font-medium rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>

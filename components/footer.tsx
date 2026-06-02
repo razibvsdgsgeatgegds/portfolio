@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Twitter, Heart } from "lucide-react"
+import { Github, Linkedin, Mail, Heart } from "lucide-react"
 import Link from "next/link"
 import { MRLogo } from "./mr-logo"
 
@@ -6,23 +6,32 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-muted py-12 relative overflow-hidden">
+    <footer className="relative overflow-hidden border-t border-primary/10 py-16">
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
+      <div className="absolute top-0 left-0 -translate-y-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
+      <div className="absolute bottom-0 right-0 translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-accent/5 blur-3xl"></div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="flex flex-col items-center">
-          <Link href="/" className="flex items-center justify-center gap-2 mb-6">
-            <MRLogo className="text-3xl" />
-            <span className="text-2xl font-bold text-primary">Muhammad Razi</span>
+        <div className="flex flex-col items-center text-center">
+          {/* Logo & Title */}
+          <Link href="/" className="flex items-center justify-center gap-3 mb-8 hover:opacity-80 transition-opacity">
+            <MRLogo />
+            <div>
+              <p className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-400">
+                Muhammad Razi
+              </p>
+              <p className="text-xs text-muted-foreground font-semibold tracking-widest">FULL-STACK DEVELOPER</p>
+            </div>
           </Link>
 
-          <div className="flex gap-6 mb-8">
+          {/* Social Links */}
+          <div className="flex gap-4 mb-10">
             <a
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors bg-background/50 p-3 rounded-full hover:bg-background"
+              className="p-3 rounded-lg border border-muted hover:border-primary hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all duration-300 hover:-translate-y-1"
+              aria-label="GitHub"
             >
               <Github size={20} />
             </a>
@@ -30,37 +39,35 @@ export default function Footer() {
               href="https://www.linkedin.com/in/muhammad-razi-khoja-developer"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors bg-background/50 p-3 rounded-full hover:bg-background"
+              className="p-3 rounded-lg border border-muted hover:border-primary hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all duration-300 hover:-translate-y-1"
+              aria-label="LinkedIn"
             >
               <Linkedin size={20} />
             </a>
             <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors bg-background/50 p-3 rounded-full hover:bg-background"
-            >
-              <Twitter size={20} />
-            </a>
-            <a
               href="mailto:worldcoders17@gmail.com"
-              className="text-muted-foreground hover:text-primary transition-colors bg-background/50 p-3 rounded-full hover:bg-background"
+              className="p-3 rounded-lg border border-muted hover:border-primary hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all duration-300 hover:-translate-y-1"
+              aria-label="Email"
             >
               <Mail size={20} />
             </a>
           </div>
 
-          <div className="text-center text-muted-foreground">
-            <p className="mb-2">&copy; {currentYear} Muhammad Razi. All rights reserved.</p>
-            <p className="text-sm flex items-center justify-center gap-1 mt-2">
-              Designed and built with <Heart size={14} className="text-red-500 fill-red-500" /> using Next.js and
-              Tailwind CSS
+          {/* Copyright */}
+          <div className="text-muted-foreground text-sm">
+            <p className="mb-3">
+              &copy; {currentYear} Muhammad Razi. All rights reserved. Built with
+              <Heart size={12} className="inline mx-1 text-accent fill-accent" />
+            </p>
+            <p className="text-xs opacity-75">
+              Using Next.js, React, TypeScript, Tailwind CSS, and Framer Motion for a modern, responsive experience.
             </p>
           </div>
 
-          <div className="mt-8 pt-8 border-t border-muted-foreground/20 w-full max-w-md text-center">
-            <p className="text-sm text-muted-foreground">
-              Thank you for visiting my portfolio. Let's work together to bring your ideas to life!
+          {/* Divider */}
+          <div className="mt-10 pt-10 border-t border-primary/10 w-full max-w-2xl">
+            <p className="text-muted-foreground text-sm">
+              Thank you for visiting my portfolio. Let's collaborate and create something extraordinary together.
             </p>
           </div>
         </div>
