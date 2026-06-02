@@ -1,146 +1,152 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
+import { adminAuth } from "@/lib/admin-auth"
+import { storage } from "@/lib/storage"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { requireAuth } from "@/lib/auth"
-import { getProjects } from "@/lib/data"
-import { ArrowLeft, Edit, ExternalLink, Github, Plus, Trash } from "lucide-react"
-import { revalidatePath } from "next/cache"
-import Image from "next/image"
-
-async function deleteProject(formData: FormData) {
-  "use server"
-  requireAuth()
-
-  const title = formData.get("title") as string
-  const projects = getProjects().filter((project) => project.title !== title)
-
-  const fs = require("fs")
-  const path = require("path")
-  const DATA_DIR = path.join(process.cwd(), "data")
-  const PROJECTS_FILE = path.join(DATA_DIR, "projects.json")
-
-  fs.writeFileSync(PROJECTS_FILE, JSON.stringify(projects, null, 2), "utf-8")
-
-  revalidatePath("/admin/projects")
-  revalidatePath("/")
-}
+import { Plus, Edit2, Trash2, Star, ChevronLeft, ExternalLink } from "lucide-react"
 
 export default function ProjectsPage() {
-  requireAuth()
-  const projects = getProjects()
+  const router = useRouter()
+  const [isAuthorized, setIsAuthorized] = useState(false)
+  const [projects, setProjects] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const token = adminAuth.getToken()
+    if (!token || !adminAuth.isSessionValid(token)) {
+      router.push("/admin/login")
+      return
+    }
+    setIsAuthorized(true)
+    loadProjects()
+  }, [router])
+
+  const loadProjects = () => {
+    setProjects(storage.getProjects())
+    setLoading(false)
+  }
+
+  const deleteProject = (id: string) => {
+    if (confirm("Are you sure you want to delete this project?")) {
+      storage.deleteProject(id)
+      loadProjects()
+    }
+  }
+
+  const toggleFeatured = (id: string) => {
+    const project = projects.find(p => p.id === id)
+    if (project) {
+      storage.updateProject(id, { featured: !project.featured })
+      loadProjects()
+    }
+  }
+
+  if (!isAuthorized || loading) {
+    return <div className="min-h-screen bg-slate-900 flex items-center justify-center text-white">Loading...</div>
+  }
 
   return (
-    <div className="container mx-auto p-4 py-8">
-      <div className="flex justify-between items-center mb-8">
-        <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold">Projects Management</h1>
-        </div>
-        <Button asChild variant="outline">
-          <Link href="/admin/dashboard" className="flex items-center gap-2">
-            <ArrowLeft size={16} />
-            Back to Dashboard
-          </Link>
-        </Button>
-      </div>
-
-      <div className="mb-6 flex justify-end">
-        <Button asChild className="bg-primary">
-          <Link href="/admin/projects/new" className="flex items-center gap-2">
-            <Plus size={16} />
-            Add New Project
-          </Link>
-        </Button>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project, index) => (
-          <Card key={index} className="overflow-hidden">
-            <div className="relative h-48 w-full">
-              <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" />
-              <div className="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">
-                {project.category}
-              </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      {/* Header */}
+      <header className="border-b border-slate-700/50 bg-slate-800/30 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Link href="/admin/dashboard" className="p-2 hover:bg-slate-700/50 rounded-lg transition-all">
+              <ChevronLeft size={20} className="text-slate-300" />
+            </Link>
+            <div>
+              <h1 className="text-2xl font-bold text-white">Projects</h1>
+              <p className="text-sm text-slate-400">Manage your portfolio projects</p>
             </div>
-            <CardHeader>
-              <CardTitle>{project.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{project.description}</p>
-
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tags.slice(0, 3).map((tag, tagIndex) => (
-                  <span key={tagIndex} className="px-2 py-1 bg-primary/10 text-primary rounded-full text-xs">
-                    {tag}
-                  </span>
-                ))}
-                {project.tags.length > 3 && (
-                  <span className="px-2 py-1 bg-muted text-muted-foreground rounded-full text-xs">
-                    +{project.tags.length - 3} more
-                  </span>
-                )}
-              </div>
-
-              <div className="flex gap-2 mt-4">
-                <Button asChild variant="outline" size="sm" className="flex-1">
-                  <Link
-                    href={`/admin/projects/edit/${encodeURIComponent(project.title)}`}
-                    className="flex items-center justify-center gap-1"
-                  >
-                    <Edit size={14} />
-                    Edit
-                  </Link>
-                </Button>
-                <form action={deleteProject} className="flex-1">
-                  <input type="hidden" name="title" value={project.title} />
-                  <Button
-                    type="submit"
-                    variant="destructive"
-                    size="sm"
-                    className="w-full flex items-center justify-center gap-1"
-                  >
-                    <Trash size={14} />
-                    Delete
-                  </Button>
-                </form>
-              </div>
-
-              <div className="flex gap-2 mt-2">
-                <Button asChild variant="link" size="sm" className="flex-1 text-primary">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1"
-                  >
-                    <ExternalLink size={14} />
-                    Live Demo
-                  </a>
-                </Button>
-                <Button asChild variant="link" size="sm" className="flex-1 text-primary">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1"
-                  >
-                    <Github size={14} />
-                    Code
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {projects.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-muted-foreground mb-4">No projects found. Add your first project!</p>
-          <Button asChild className="bg-primary">
-            <Link href="/admin/projects/new">Add New Project</Link>
-          </Button>
+          </div>
+          <Link
+            href="/admin/projects/new"
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-all"
+          >
+            <Plus size={18} />
+            Add Project
+          </Link>
         </div>
-      )}
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        {projects.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-slate-400 mb-4">No projects yet. Add your first project!</p>
+            <Link href="/admin/projects/new" className="inline-block px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium">
+              Add Project
+            </Link>
+          </div>
+        ) : (
+          <div className="grid gap-6">
+            {projects.map((project) => (
+              <div
+                key={project.id}
+                className="bg-slate-800/30 border border-slate-700/50 rounded-xl p-6 hover:border-slate-600/70 transition-all group"
+              >
+                <div className="flex items-start gap-6">
+                  {/* Project Image */}
+                  <div className="w-24 h-24 rounded-lg overflow-hidden bg-slate-700/50 flex-shrink-0">
+                    {project.image ? (
+                      <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-slate-500">No image</div>
+                    )}
+                  </div>
+
+                  {/* Project Info */}
+                  <div className="flex-grow">
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <h3 className="text-lg font-bold text-white">{project.title}</h3>
+                        <p className="text-sm text-slate-400">{project.category}</p>
+                      </div>
+                      {project.featured && (
+                        <div className="inline-flex items-center gap-1 px-2 py-1 bg-yellow-600/20 text-yellow-400 rounded text-xs font-semibold">
+                          <Star size={12} fill="currentColor" />
+                          Featured
+                        </div>
+                      )}
+                    </div>
+                    <p className="text-sm text-slate-300 mb-4">{project.description}</p>
+                    {project.link && (
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                        <ExternalLink size={12} />
+                        {project.link}
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex gap-2 flex-shrink-0">
+                    <button
+                      onClick={() => toggleFeatured(project.id)}
+                      className="p-2 hover:bg-slate-700/50 rounded-lg transition-all text-yellow-400 hover:text-yellow-300"
+                      title={project.featured ? "Remove from featured" : "Add to featured"}
+                    >
+                      <Star size={18} fill={project.featured ? "currentColor" : "none"} />
+                    </button>
+                    <Link
+                      href={`/admin/projects/${project.id}/edit`}
+                      className="p-2 hover:bg-slate-700/50 rounded-lg transition-all text-blue-400 hover:text-blue-300"
+                    >
+                      <Edit2 size={18} />
+                    </Link>
+                    <button
+                      onClick={() => deleteProject(project.id)}
+                      className="p-2 hover:bg-red-600/20 rounded-lg transition-all text-red-400 hover:text-red-300"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </main>
     </div>
   )
 }

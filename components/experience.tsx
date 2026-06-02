@@ -1,120 +1,96 @@
 "use client"
 
+import { useEffect, useState } from "react"
+import { storage } from "@/lib/storage"
 import { motion } from "framer-motion"
-import { Card, CardContent } from "@/components/ui/card"
-import { Briefcase, Calendar } from "lucide-react"
 
 export default function Experience() {
+  const [career, setCareer] = useState<any[]>([])
+
+  useEffect(() => {
+    setCareer(storage.getCareer())
+  }, [])
+
+  if (career.length === 0) {
+    return null
+  }
+
+  const itemVariants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.6 },
+    },
+  }
+
   return (
-    <section id="experience" className="py-20 bg-muted/30 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
+    <motion.section
+      id="experience"
+      className="py-24 space-y-12"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
+      <motion.div
+        className="space-y-4"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+      >
+        <h2 className="text-4xl lg:text-5xl font-bold text-white">Career Journey</h2>
+        <p className="text-lg text-slate-400">My professional experience and achievements</p>
+      </motion.div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl font-bold mb-2">Experience</h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-          <p className="text-muted-foreground max-w-2xl mx-auto">My journey in web development and business.</p>
-        </motion.div>
-
-        <div className="max-w-3xl mx-auto">
+      <div className="space-y-6">
+        {career.map((item, index) => (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            key={item.id}
+            className="relative"
+            variants={itemVariants}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
+            transition={{ delay: index * 0.1 }}
           >
-            <Card className="mb-8 border-l-4 border-l-primary hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h3 className="text-xl font-bold">Website Developer</h3>
-                    <p className="text-muted-foreground">Mrtech</p>
-                  </div>
-                  <span className="text-sm bg-primary/10 text-primary px-2 py-1 rounded-full flex items-center">
-                    <Calendar className="w-3 h-3 mr-1" />
-                    March 2023 - Present
-                  </span>
+            {/* Timeline dot and line */}
+            <motion.div
+              className="absolute left-0 top-8 w-4 h-4 bg-blue-600 rounded-full border-4 border-slate-900"
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              transition={{ delay: index * 0.1 + 0.2 }}
+              viewport={{ once: true }}
+            />
+            {index < career.length - 1 && (
+              <motion.div
+                className="absolute left-[7px] top-12 w-0.5 bg-slate-700/50"
+                initial={{ height: 0 }}
+                whileInView={{ height: 96 }}
+                transition={{ delay: index * 0.1 + 0.3, duration: 0.6 }}
+                viewport={{ once: true }}
+              />
+            )}
+
+            {/* Content */}
+            <motion.div
+              className="ml-12 bg-slate-800/30 border border-slate-700/50 rounded-xl p-8 hover:border-blue-600/50 hover:bg-slate-800/50 transition-all"
+              whileHover={{ y: -4, borderColor: "rgba(37, 99, 235, 0.5)" }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <div className="flex items-start justify-between mb-2">
+                <div>
+                  <h3 className="text-xl font-bold text-white">{item.title}</h3>
+                  <p className="text-blue-400 font-semibold">{item.company}</p>
                 </div>
-                <ul className="space-y-2 list-disc pl-5">
-                  <li className="text-muted-foreground">
-                    Developed websites such as amusoq.online and videobar.online, ensuring user-friendly interfaces and
-                    seamless functionality.
-                  </li>
-                  <li className="text-muted-foreground">
-                    Collaborated with clients to understand their needs and deliver projects that exceeded expectations.
-                  </li>
-                  <li className="text-muted-foreground">
-                    Managed my portfolio on mrtech2.my.canva.site, showcasing my diverse skills and successful projects.
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
+                <span className="text-sm text-slate-400 font-semibold">{item.year}</span>
+              </div>
+              <p className="text-slate-300 mt-4">{item.description}</p>
+            </motion.div>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <Card className="mb-8 border-l-4 border-l-primary hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h3 className="text-xl font-bold">Owner and CEO</h3>
-                    <p className="text-muted-foreground">Mrtech</p>
-                  </div>
-                  <span className="text-sm bg-primary/10 text-primary px-2 py-1 rounded-full flex items-center">
-                    <Calendar className="w-3 h-3 mr-1" />
-                    March 2022 - October 2024
-                  </span>
-                </div>
-                <ul className="space-y-2 list-disc pl-5">
-                  <li className="text-muted-foreground">
-                    Founded and managed a web development company specializing in custom software solutions and
-                    WordPress websites.
-                  </li>
-                  <li className="text-muted-foreground">
-                    Oversaw all aspects of the business, including client acquisition, project management, and team
-                    leadership.
-                  </li>
-                  <li className="text-muted-foreground">
-                    Developed and implemented strategic plans to drive company growth and profitability.
-                  </li>
-                  <li className="text-muted-foreground">
-                    Cultivated strong client relationships and ensured high levels of customer satisfaction.
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center"
-          >
-            <div className="bg-background p-6 rounded-lg max-w-xl text-center shadow-lg border border-primary/20">
-              <Briefcase className="w-12 h-12 text-primary mx-auto mb-4" />
-              <p className="text-muted-foreground">
-                While I'm young and still building my professional experience, I'm passionate about web development and
-                eager to take on new projects. I'm committed to delivering high-quality work and continuously improving
-                my skills.
-              </p>
-            </div>
-          </motion.div>
-        </div>
+        ))}
       </div>
-    </section>
+    </motion.section>
   )
 }

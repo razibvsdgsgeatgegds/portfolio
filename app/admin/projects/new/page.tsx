@@ -1,279 +1,172 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
+import { adminAuth } from "@/lib/admin-auth"
+import { storage } from "@/lib/storage"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { toast } from "@/hooks/use-toast"
-import { ArrowLeft, Plus, X } from "lucide-react"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { ChevronLeft, Save } from "lucide-react"
 
 export default function NewProjectPage() {
   const router = useRouter()
-  const [isLoading, setIsLoading] = useState(false)
-  const [title, setTitle] = useState("")
-  const [description, setDescription] = useState("")
-  const [image, setImage] = useState("/placeholder.svg?height=300&width=500")
-  const [category, setCategory] = useState("WordPress")
-  const [liveUrl, setLiveUrl] = useState("")
-  const [githubUrl, setGithubUrl] = useState("")
-  const [tag, setTag] = useState("")
-  const [tags, setTags] = useState<string[]>([])
+  const [isAuthorized, setIsAuthorized] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [formData, setFormData] = useState({
+    title: "",
+    description: "",
+    image: "",
+    link: "",
+    category: "Full-Stack",
+    featured: false,
+  })
 
-  const categoryOptions = ["WordPress", "React", "Vue", "Python", "No-Code", "Mobile", "Other"]
-
-  const addTag = () => {
-    if (tag.trim() && !tags.includes(tag.trim())) {
-      setTags([...tags, tag.trim()])
-      setTag("")
-    }
-  }
-
-  const removeTag = (tagToRemove: string) => {
-    setTags(tags.filter((t) => t !== tagToRemove))
-  }
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-
-    if (!title.trim() || !description.trim() || !liveUrl.trim() || !githubUrl.trim()) {
-      toast({
-        title: "Error",
-        description: "Please fill in all required fields",
-        variant: "destructive",
-      })
+  useEffect(() => {
+    const token = adminAuth.getToken()
+    if (!token || !adminAuth.isSessionValid(token)) {
+      router.push("/admin/login")
       return
     }
+    setIsAuthorized(true)
+  }, [router])
 
-    if (tags.length === 0) {
-      toast({
-        title: "Error",
-        description: "At least one tag is required",
-        variant: "destructive",
-      })
-      return
-    }
-
-    setIsLoading(true)
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
 
     try {
-      const response = await fetch("/api/projects", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          title,
-          description,
-          image,
-          tags,
-          category,
-          liveUrl,
-          githubUrl,
-        }),
-      })
-
-      if (response.ok) {
-        toast({
-          title: "Success",
-          description: "Project added successfully",
-        })
-        router.push("/admin/projects")
-        router.refresh()
-      } else {
-        const data = await response.json()
-        toast({
-          title: "Error",
-          description: data.message || "Failed to add project",
-          variant: "destructive",
-        })
-      }
+      storage.addProject(formData)
+      router.push("/admin/projects")
     } catch (error) {
-      toast({
-        title: "Error",
-        description: "An error occurred. Please try again.",
-        variant: "destructive",
-      })
-    } finally {
-      setIsLoading(false)
+      console.error("Error saving project:", error)
+      setLoading(false)
     }
+  }
+
+  if (!isAuthorized) {
+    return <div className="min-h-screen bg-slate-900 flex items-center justify-center text-white">Loading...</div>
   }
 
   return (
-    <div className="container mx-auto p-4 py-8 max-w-2xl">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold">Add New Project</h1>
-        <Button asChild variant="outline">
-          <Link href="/admin/projects" className="flex items-center gap-2">
-            <ArrowLeft size={16} />
-            Back to Projects
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      {/* Header */}
+      <header className="border-b border-slate-700/50 bg-slate-800/30 backdrop-blur-sm">
+        <div className="max-w-4xl mx-auto px-6 py-6 flex items-center gap-4">
+          <Link href="/admin/projects" className="p-2 hover:bg-slate-700/50 rounded-lg transition-all">
+            <ChevronLeft size={20} className="text-slate-300" />
           </Link>
-        </Button>
-      </div>
+          <div>
+            <h1 className="text-2xl font-bold text-white">Add New Project</h1>
+            <p className="text-sm text-slate-400">Create a new portfolio project</p>
+          </div>
+        </div>
+      </header>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Project Information</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <label htmlFor="title" className="text-sm font-medium">
-                Project Title*
-              </label>
-              <Input
-                id="title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. E-Commerce Platform"
-                required
-                disabled={isLoading}
-              />
-            </div>
+      <main className="max-w-4xl mx-auto px-6 py-12">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Title */}
+          <div className="space-y-2">
+            <label className="block text-sm font-semibold text-slate-300">Project Title</label>
+            <input
+              type="text"
+              value={formData.title}
+              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              placeholder="E-Commerce Platform"
+              required
+              className="w-full px-4 py-3 bg-slate-700/30 border border-slate-600/50 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            />
+          </div>
 
-            <div className="space-y-2">
-              <label htmlFor="description" className="text-sm font-medium">
-                Description*
-              </label>
-              <Textarea
-                id="description"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe your project..."
-                rows={4}
-                required
-                disabled={isLoading}
-              />
-            </div>
+          {/* Description */}
+          <div className="space-y-2">
+            <label className="block text-sm font-semibold text-slate-300">Description</label>
+            <textarea
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              placeholder="Describe your project..."
+              required
+              rows={4}
+              className="w-full px-4 py-3 bg-slate-700/30 border border-slate-600/50 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            />
+          </div>
 
-            <div className="space-y-2">
-              <label htmlFor="image" className="text-sm font-medium">
-                Image URL
-              </label>
-              <Input
-                id="image"
-                value={image}
-                onChange={(e) => setImage(e.target.value)}
-                placeholder="e.g. /placeholder.svg?height=300&width=500"
-                disabled={isLoading}
-              />
-              <p className="text-xs text-muted-foreground">
-                Use /placeholder.svg?height=300&width=500 for a placeholder, or enter a URL to your image
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="category" className="text-sm font-medium">
-                Category
-              </label>
-              <Select value={category} onValueChange={setCategory}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select a category" />
-                </SelectTrigger>
-                <SelectContent>
-                  {categoryOptions.map((option) => (
-                    <SelectItem key={option} value={option}>
-                      {option}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label htmlFor="liveUrl" className="text-sm font-medium">
-                  Live Demo URL*
-                </label>
-                <Input
-                  id="liveUrl"
-                  value={liveUrl}
-                  onChange={(e) => setLiveUrl(e.target.value)}
-                  placeholder="e.g. https://example.com"
-                  required
-                  disabled={isLoading}
-                />
+          {/* Image URL */}
+          <div className="space-y-2">
+            <label className="block text-sm font-semibold text-slate-300">Image URL</label>
+            <input
+              type="url"
+              value={formData.image}
+              onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+              placeholder="https://example.com/image.jpg"
+              className="w-full px-4 py-3 bg-slate-700/30 border border-slate-600/50 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            />
+            {formData.image && (
+              <div className="mt-3 rounded-lg overflow-hidden">
+                <img src={formData.image} alt="Preview" className="w-full h-32 object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
               </div>
+            )}
+          </div>
 
-              <div className="space-y-2">
-                <label htmlFor="githubUrl" className="text-sm font-medium">
-                  GitHub URL*
-                </label>
-                <Input
-                  id="githubUrl"
-                  value={githubUrl}
-                  onChange={(e) => setGithubUrl(e.target.value)}
-                  placeholder="e.g. https://github.com/username/repo"
-                  required
-                  disabled={isLoading}
-                />
-              </div>
-            </div>
+          {/* Project Link */}
+          <div className="space-y-2">
+            <label className="block text-sm font-semibold text-slate-300">Project Link</label>
+            <input
+              type="url"
+              value={formData.link}
+              onChange={(e) => setFormData({ ...formData, link: e.target.value })}
+              placeholder="https://example.com"
+              className="w-full px-4 py-3 bg-slate-700/30 border border-slate-600/50 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            />
+          </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Tags*</label>
-              <div className="flex gap-2">
-                <Input
-                  value={tag}
-                  onChange={(e) => setTag(e.target.value)}
-                  placeholder="e.g. React"
-                  disabled={isLoading}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault()
-                      addTag()
-                    }
-                  }}
-                />
-                <Button type="button" onClick={addTag} disabled={isLoading || !tag.trim()} className="bg-primary">
-                  <Plus size={16} />
-                </Button>
-              </div>
+          {/* Category */}
+          <div className="space-y-2">
+            <label className="block text-sm font-semibold text-slate-300">Category</label>
+            <select
+              value={formData.category}
+              onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+              className="w-full px-4 py-3 bg-slate-700/30 border border-slate-600/50 rounded-lg text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            >
+              <option value="Full-Stack">Full-Stack</option>
+              <option value="Frontend">Frontend</option>
+              <option value="Backend">Backend</option>
+              <option value="Mobile">Mobile</option>
+              <option value="Web Design">Web Design</option>
+            </select>
+          </div>
 
-              <div className="flex flex-wrap gap-2 mt-4">
-                {tags.map((t, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full"
-                  >
-                    <span>{t}</span>
-                    <button type="button" onClick={() => removeTag(t)} className="text-primary hover:text-primary/80">
-                      <X size={14} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-              {tags.length === 0 && <p className="text-sm text-muted-foreground">No tags added yet</p>}
-            </div>
+          {/* Featured */}
+          <div className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              id="featured"
+              checked={formData.featured}
+              onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
+              className="w-4 h-4 rounded border-slate-600/50 bg-slate-700/30 cursor-pointer"
+            />
+            <label htmlFor="featured" className="text-sm font-medium text-slate-300 cursor-pointer">
+              Show on carousel (Featured)
+            </label>
+          </div>
 
-            <div className="flex justify-end gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => router.push("/admin/projects")}
-                disabled={isLoading}
-              >
-                Cancel
-              </Button>
-              <Button type="submit" className="bg-primary" disabled={isLoading}>
-                {isLoading ? (
-                  <>
-                    <div className="animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full mr-2"></div>
-                    Saving...
-                  </>
-                ) : (
-                  "Save Project"
-                )}
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+          {/* Submit */}
+          <div className="flex gap-4">
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-600/50 text-white font-semibold rounded-lg transition-all"
+            >
+              <Save size={18} />
+              {loading ? "Saving..." : "Save Project"}
+            </button>
+            <Link
+              href="/admin/projects"
+              className="flex-1 flex items-center justify-center px-4 py-3 bg-slate-700/50 hover:bg-slate-600/70 text-slate-200 font-semibold rounded-lg transition-all"
+            >
+              Cancel
+            </Link>
+          </div>
+        </form>
+      </main>
     </div>
   )
 }
