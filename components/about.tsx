@@ -49,7 +49,7 @@ export default function About() {
           >
             <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 border border-primary/30">
               <Image
-                src="/images/muhammad-razi.jpeg"
+                src="/images/profile.jpg"
                 alt="Muhammad Razi"
                 fill
                 className="object-cover"

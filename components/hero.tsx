@@ -57,7 +57,7 @@ export default function Hero() {
           className="mb-8"
         >
           <div className="relative w-32 h-32 rounded-2xl overflow-hidden border-2 border-primary/50 shadow-2xl shadow-primary/20">
-            <Image src="/images/muhammad-razi.jpeg" alt="Muhammad Razi" fill className="object-cover" priority />
+            <Image src="/images/profile.jpg" alt="Muhammad Razi" fill className="object-cover" priority />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
           </div>
         </motion.div>
